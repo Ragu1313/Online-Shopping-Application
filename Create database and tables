@@ -1,0 +1,35 @@
+create database mydb;
+
+use mydb;
+
+CREATE TABLE Products (
+    productId INT PRIMARY KEY,
+    productName VARCHAR(255) NOT NULL,
+    description TEXT,
+    rating DOUBLE,
+    availableQuantity INT NOT NULL,
+    price DOUBLE NOT NULL,
+    category VARCHAR(100)
+);
+
+CREATE TABLE Orders (
+    orderId INT PRIMARY KEY,
+    productId INT NOT NULL,
+    customerId INT NOT NULL,
+    count INT NOT NULL,
+    totalAmount DOUBLE NOT NULL
+);
+
+CREATE TABLE Customers (
+    customerId INT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    address TEXT
+);
+
+CREATE TABLE Cart (
+    cartId INT PRIMARY KEY,
+    productId INT NOT NULL,
+    customerId INT NOT NULL
+);
